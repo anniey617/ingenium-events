@@ -1,4 +1,69 @@
 {
-  "updatedAt": "2026-12-11T01:24:00.493Z",
-  "events": []
+  "updatedAt": "2026-12-11T01:36:15.709Z",
+  "events": [
+    {
+      "id": "6jdgue1jpeu7s40bl0c9kvups2@google.com-1793293200000",
+      "title": "Project Launch Event",
+      "start": "2026-10-29T17:00:00+00:00",
+      "end": "2026-10-29T18:00:00+00:00",
+      "allDay": false,
+      "day": "29",
+      "month": "Oct",
+      "dateLabel": "Thu 29 Oct",
+      "timeLabel": "17:00–18:00",
+      "location": "",
+      "category": "Other",
+      "description": "",
+      "signupUrl": "https://forms.cloud.microsoft/e/MqE3CgWaeh",
+      "signupSource": "linktree"
+    },
+    {
+      "id": "5bg9f251udjvefgro6o6j9jpgg@google.com-1795629600000",
+      "title": "Green Money in Green Tech",
+      "start": "2026-11-25T18:00:00+00:00",
+      "end": "2026-11-25T19:30:00+00:00",
+      "allDay": false,
+      "day": "25",
+      "month": "Nov",
+      "dateLabel": "Wed 25 Nov",
+      "timeLabel": "18:00–19:30",
+      "location": "Wilkins Gustave Tuck Lecture Theatre, UCL, Gower St, London WC1E 6BT, UK",
+      "category": "Technical talks",
+      "description": "https://studentsunionucl.org/whats-on/jobs-skills/ingenium-techtalk-green-money-in-green-tech?v=99616\n\nDiscover how innovative technologies are used to move towards a more sustainable future. 0 minute presentations from each speaker, Q&A and networking time.",
+      "signupUrl": null,
+      "signupSource": null
+    },
+    {
+      "id": "2oi7kghvnb3ubrt0luf0tbiadn@google.com-1796322600000",
+      "title": "Python interactive beginners workshop",
+      "start": "2026-12-03T18:30:00+00:00",
+      "end": "2026-12-03T20:30:00+00:00",
+      "allDay": false,
+      "day": "3",
+      "month": "Dec",
+      "dateLabel": "Thu 3 Dec",
+      "timeLabel": "18:30–20:30",
+      "location": "Foyer 2.01 Seminar room 3",
+      "category": "Workshops",
+      "description": "",
+      "signupUrl": null,
+      "signupSource": null
+    },
+    {
+      "id": "1lp33i7t7rlm0gh25igfhtdqkt@google.com-1796839200000",
+      "title": "Build your own phone stand using CAD: Part 2",
+      "start": "2026-12-09T18:00:00+00:00",
+      "end": "2026-12-09T20:00:00+00:00",
+      "allDay": false,
+      "day": "9",
+      "month": "Dec",
+      "dateLabel": "Wed 9 Dec",
+      "timeLabel": "18:00–20:00",
+      "location": "room g08, 1-19 Torrington Pl, London WC1E 7HB, UK",
+      "category": "Workshops",
+      "description": "",
+      "signupUrl": null,
+      "signupSource": null
+    }
+  ]
 }
