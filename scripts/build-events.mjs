@@ -18,7 +18,30 @@ const LINKTREE_URL = "https://linktr.ee/UCLIngenium";
 const OUTPUT = process.env.OUTPUT || "docs/events.json";
 const TZ = "Europe/London";
 const DAYS_AHEAD = 180;     // how far into the future to list events
-const KEEP_PAST_HOURS = 3;  // keep an event on the page until this long after it ends
+const PAST_DAYS = 365;      // how far back to include past events (for the "Past" tab)
+
+// Category for the website filters. The committee can force one by writing
+// "Category: Workshops" (or Technical talks / Hackathons / Socials) in the event description.
+// Otherwise it is guessed from keywords in the title and description.
+const CATEGORIES = [
+  ["Hackathons", /hackathon|\bhack\b|futuremakers|game ?jam|competition|challenge/i],
+  ["Technical talks", /\btalks?\b|techtalk|speaker|panel|lecture|seminar|fireside|keynote|industry night|q&a/i],
+  ["Workshops", /workshop|tutorial|training|bootcamp|\bcad\b|fusion|soldering|masterclass|hands-on|crash course/i],
+  ["Socials", /social|mixer|meet ?(&|and) ?greet|drinks|pub|party|dinner|games night|christmas|picnic|karaoke|bowling/i],
+];
+function categorise(title, description) {
+  const forced = description.match(/category:\s*(workshops?|technical talks?|talks?|hackathons?|socials?)/i);
+  if (forced) {
+    const f = forced[1].toLowerCase();
+    if (f.startsWith("work")) return "Workshops";
+    if (f.includes("talk")) return "Technical talks";
+    if (f.startsWith("hack")) return "Hackathons";
+    if (f.startsWith("social")) return "Socials";
+  }
+  for (const [name, re] of CATEGORIES) if (re.test(title)) return name;
+  for (const [name, re] of CATEGORIES) if (re.test(description)) return name;
+  return "Other";
+}
 
 // Domains that count as a sign-up / ticket link
 const SIGNUP_DOMAINS = [
@@ -214,7 +237,7 @@ async function fetchCalendar(id) {
 }
 
 export function buildEvents(icsTexts, linktreeLinks, nowMs = Date.now()) {
-  const fromUtc = nowMs - KEEP_PAST_HOURS * 3600000;
+  const fromUtc = nowMs - PAST_DAYS * DAY;
   const toUtc = nowMs + DAYS_AHEAD * DAY;
   const out = [];
 
@@ -288,7 +311,8 @@ export function buildEvents(icsTexts, linktreeLinks, nowMs = Date.now()) {
               ? `${fmt(startUtc, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })}–${fmt(endUtc, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })}`
               : `${fmt(startUtc, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })} – ${fmt(endUtc, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })}`,
           location: unescapeText(e.LOCATION?.value || "").trim(),
-          description,
+          category: categorise(title, description),
+          description: description.replace(/^\s*category:.*$/gim, "").trim(),
           signupUrl,
           signupSource,
           _sort: startUtc,
@@ -318,8 +342,8 @@ async function main() {
   if (!icsTexts.length) throw new Error("No calendar could be read — leaving the existing events.json untouched.");
 
   const events = buildEvents(icsTexts, linktree);
-  console.log(`${events.length} upcoming events`);
-  for (const e of events) console.log(`  ${e.dateLabel} ${e.timeLabel}  ${e.title}${e.signupUrl ? `  [sign-up: ${e.signupSource}]` : ""}`);
+  console.log(`${events.length} events (past ${PAST_DAYS} days + next ${DAYS_AHEAD} days)`);
+  for (const e of events) console.log(`  ${e.dateLabel} ${e.timeLabel}  [${e.category}] ${e.title}${e.signupUrl ? `  [sign-up: ${e.signupSource}]` : ""}`);
 
   // Only rewrite the file when the events actually changed (avoids a commit every run)
   let previous = null;
