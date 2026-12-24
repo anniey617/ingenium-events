@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T05:24:27.595Z",
+  "updatedAt": "2026-12-24T04:45:38.372Z",
   "events": [
     {
       "id": "6jdgue1jpeu7s40bl0c9kvups2@google.com-1793293200000",
@@ -14,8 +14,8 @@
       "location": "",
       "category": "Other",
       "description": "",
-      "signupUrl": null,
-      "signupSource": null
+      "signupUrl": "https://forms.cloud.microsoft/e/MqE3CgWaeh",
+      "signupSource": "linktree"
     },
     {
       "id": "5bg9f251udjvefgro6o6j9jpgg@google.com-1795629600000",
